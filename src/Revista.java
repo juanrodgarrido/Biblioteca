@@ -2,8 +2,8 @@ public class Revista extends ItemBiblioteca{
 
 private int numeroEdicion;
 
-public Revista(String titulo, boolean estadoPrestado, int numeroEdicion){
-    super(titulo, estadoPrestado);
+public Revista(String titulo, int numeroEdicion){
+    super(titulo);
     this.numeroEdicion = numeroEdicion;
 }
 

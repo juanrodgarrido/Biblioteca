@@ -4,24 +4,19 @@ public abstract class ItemBiblioteca {
 
     private int id;
     private String titulo;
-    private boolean estadoPrestado = false;
+    private boolean estadoPrestado; //Se inicializa en false por defecto
 
 
 
-    public ItemBiblioteca(String titulo, boolean estadoPrestado){
-        this.id = ThreadLocalRandom.current().nextInt((int) Math.pow(2, 4), (int) Math.pow(2, 8));
+    public ItemBiblioteca(String titulo){ //Al no poner en el constructor el estadoPrestado será false para cualquier objeto que se cree
+        this.id = ThreadLocalRandom.current().nextInt((int) Math.pow(2, 4), (int) Math.pow(2, 8)); //No es la forma más optima de crear un ID único ya que se pueden repetir pero es cómodo en este caso
         this.titulo = titulo;
-        this.estadoPrestado = estadoPrestado;
+
     }
 
 
     public int getId() {
         return id;
-    }
-
-
-    public String getTitulo() {
-        return titulo;
     }
 
     public void setTitulo(String titulo) {
@@ -39,7 +34,7 @@ public abstract class ItemBiblioteca {
     @Override
     public String toString() {
         String estado = estadoPrestado ? "Prestado" : "Disponible";
-        return "[" + getTipo() + "] ID: " + id + " | Titulo: " + titulo + " | Estado: " + estado;
+        return "[" +getTipo()+"] ID: " + id + " | Titulo: " + titulo + " | Estado: " + estado;
     }
 
     abstract double calcularMulta(int diasRetraso);

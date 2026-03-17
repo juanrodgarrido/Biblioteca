@@ -3,8 +3,8 @@ public class Libro extends ItemBiblioteca{
 
     private String autor;
 
-    public Libro(String titulo, boolean estadoPrestado, String autor){
-        super(titulo, estadoPrestado);
+    public Libro(String titulo, String autor){
+        super(titulo);
         this.autor = autor;
     }
 

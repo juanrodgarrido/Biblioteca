@@ -3,8 +3,8 @@ public class Dvd extends ItemBiblioteca {
     private String director;
 
 
-    public Dvd(String titulo, boolean estadoPrestado, String director){
-        super(titulo, estadoPrestado);
+    public Dvd(String titulo, String director){
+        super(titulo);
         this.director = director;
     }
 

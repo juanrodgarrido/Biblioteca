@@ -20,7 +20,7 @@ public class GestorMediateca {
         switch(eleccion){
             case 1:
                 addLibro(sn);
-                checker = true; //Podría quitar esta línea para una vez añadas un libro sigas en el menú de añadir, pero me tiene más sentido que vuelva al menú principal
+                checker = true; //Podría quitar esta línea para que una vez añadas un libro sigas en el menú de añadir, pero me tiene más sentido que vuelva al menú principal
                 break;
             case 2:
                 addRevista(sn);
@@ -96,7 +96,6 @@ public class GestorMediateca {
     private ItemBiblioteca buscarId(Scanner sn){ //Metodo interno para encontrar un producto por su ID
         System.out.println("¿Cúal es el ID del producto?");
         int idBuscar = pedirNumero(sn);
-        boolean checker = false;
         for(ItemBiblioteca producto : this.lista){
             if(idBuscar == producto.getId()){
                 return producto;
@@ -108,33 +107,38 @@ public class GestorMediateca {
     }
 
     private void addLibro(Scanner sn){
-        System.out.println("¿Cuál es el título?");
-        String titulo = sn.nextLine();
+
+        String titulo = preguntarTitulo(sn);
         System.out.println("¿Cúal es el autor?");
         String autor = sn.nextLine();
 
-        this.lista.add(new Libro(titulo, false, autor));
+        this.lista.add(new Libro(titulo, autor));
     }
 
     private void addDvd(Scanner sn){
-        System.out.println("¿Cuál es el título?");
-        String titulo = sn.nextLine();
+
+        String titulo = preguntarTitulo(sn);
         System.out.println("¿Cúal es el director?");
         String director = sn.nextLine();
 
-        this.lista.add(new Dvd(titulo, false, director));
+        this.lista.add(new Dvd(titulo, director));
     }
 
     private void addRevista(Scanner sn){
-        System.out.println("¿Cuál es el título?");
-        String titulo = sn.nextLine();
+
+        String titulo = preguntarTitulo(sn);
         System.out.println("¿Cúal es el numero de edición?");
         int numEdicion = pedirNumero(sn);
 
-        this.lista.add(new Revista(titulo, false, numEdicion));
+        this.lista.add(new Revista(titulo, numEdicion));
     }
 
-    private int pedirNumero(Scanner sn){ //Metodo con un try catch para pedir los numeros enteros de todos los metodos
+    private String preguntarTitulo(Scanner sn){ //Metodo interno para preguntar el título, haciendo que el programa sea más modular ya que lo usaremos en varios metodos.
+        System.out.println("¿Cúal es el título?");
+        return sn.nextLine();
+    }
+
+    private int pedirNumero(Scanner sn){ //Metodo interno para pedir un numero entero. Me ahorro tener que construir toda esta estructura cada vez que quiera pedir un numero volviendo el programa más modular
 
         boolean checker = false;
         int eleccion = 0;
@@ -159,8 +163,8 @@ public class GestorMediateca {
     }
 
     private void productosIniciales(){
-        this.lista.add(new Revista("El corazon", false, 6));
-        this.lista.add(new Dvd("Harry Potter", true, "J.K. Rowling"));
-        this.lista.add(new Libro("El señor de los Anillos", true, "J.R.R. Tolkien"));
+        this.lista.add(new Revista("El corazon", 6));
+        this.lista.add(new Dvd("Harry Potter",  "J.K. Rowling"));
+        this.lista.add(new Libro("El señor de los Anillos", "J.R.R. Tolkien"));
     }
 }
