@@ -10,12 +10,12 @@ public class Dvd extends ItemBiblioteca {
 
 
     @Override
-    double calcularMulta(int diasRetraso) {
+    public double calcularMulta(int diasRetraso) {
         return diasRetraso*2;
     }
 
     @Override
-    int getDiasMaximosPrestamo() {
+    public int getDiasMaximosPrestamo() {
         return 3;
     }
 

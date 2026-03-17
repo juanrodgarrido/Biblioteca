@@ -8,12 +8,12 @@ public Revista(String titulo, int numeroEdicion){
 }
 
     @Override
-    double calcularMulta(int diasRetraso) {
+    public double calcularMulta(int diasRetraso) {
         return diasRetraso;
     }
 
     @Override
-    int getDiasMaximosPrestamo() {
+    public int getDiasMaximosPrestamo() {
         return 7;
     }
 

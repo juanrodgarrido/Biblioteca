@@ -37,9 +37,9 @@ public abstract class ItemBiblioteca {
         return "[" +getTipo()+"] ID: " + id + " | Titulo: " + titulo + " | Estado: " + estado;
     }
 
-    abstract double calcularMulta(int diasRetraso);
+    public abstract double calcularMulta(int diasRetraso);
 
-    abstract int getDiasMaximosPrestamo();
+    public abstract int getDiasMaximosPrestamo();
 
     public abstract String getTipo();
 }
